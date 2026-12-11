@@ -68,14 +68,16 @@ const ThreadCard = (thread: any) => {
 
   return (
     <Box w="100%" color="app.text" borderTop="1px" py="5" borderColor="app.border">
-      <ImageViewer
-        isOpen={isImageOpen}
-        onClose={onImageClose}
-        images={imageList}
-        startIndex={imageStartIndex}
-        author={author}
-        createdAt={created_at}
-      />
+      {isImageOpen && imageList.length > 0 && (
+        <ImageViewer
+          isOpen={isImageOpen}
+          onClose={onImageClose}
+          images={imageList}
+          startIndex={imageStartIndex}
+          author={author}
+          createdAt={created_at}
+        />
+      )}
 
       <Grid templateColumns="repeat(13, 1fr)">
         <GridItem w="50px" mr="2" color="app.text" borderRadius="full">

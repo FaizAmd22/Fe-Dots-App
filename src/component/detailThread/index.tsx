@@ -1,21 +1,20 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { Box, Button, Flex, Image } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { IoChevronBackOutline } from "react-icons/io5";
 import DetailThreadCards from "./components/DetailThreadCards";
 import { useDetailThreadHooks } from "../../hooks/detailThread";
-import { selectIsFetchDetail } from "../../slices/detailThreadSlice";
+import { selectDetailThread } from "../../slices/detailThreadSlice";
 import { useSelector } from "react-redux";
 import loading from "../../assets/loading1.gif";
 import { useTranslation } from "../../i18n/useTranslation";
 
 const DetailThread = () => {
   const { t } = useTranslation();
-  const [isLoading, setIsLoading] = useState<boolean>(true);
   const token = sessionStorage.getItem("token");
   const { fetchDetail, fetchDetailAuth } = useDetailThreadHooks();
-  const isFetch = useSelector(selectIsFetchDetail);
-  console.log("isFetch :", isFetch);
+  const data = useSelector(selectDetailThread) as any;
+  const isLoading = !data?.id;
 
   useEffect(() => {
     if (token) {
@@ -23,10 +22,6 @@ const DetailThread = () => {
     } else {
       fetchDetail();
     }
-
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
   }, []);
 
   return (

@@ -45,6 +45,7 @@ const ImageGrid = ({
             maxH={single ? "400px" : "200px"}
             h={single ? "auto" : "200px"}
             objectFit={single ? "contain" : "cover"}
+            loading="lazy"
           />
         </Box>
       ))}

@@ -277,6 +277,7 @@ const ImageViewer = ({
               draggable={false}
               userSelect="none"
               onClick={(e) => e.stopPropagation()}
+              loading="lazy"
             />
 
             {/* Di HP panah ada di kiri-kanan gambar: di baris thumbnail
@@ -381,6 +382,7 @@ const ImageViewer = ({
                       h={{ base: "52px", md: "70px" }}
                       objectFit="cover"
                       draggable={false}
+                      loading="lazy"
                     />
                   </Box>
                 ))}

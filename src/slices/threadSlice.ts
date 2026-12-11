@@ -2,7 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  data: [],
+  data: [] as any[],
 };
 
 export const threadSlice = createSlice({
@@ -16,10 +16,14 @@ export const threadSlice = createSlice({
       console.log("data di threadSlice :", action.payload);
       
     },
+    appendThread: (state, action) => {
+      state.data = [...state.data, ...action.payload];
+      console.log("append thread di threadSlice :", action.payload);
+    },
   },
 });
 
-export const { addThread } = threadSlice.actions;
+export const { addThread, appendThread } = threadSlice.actions;
 
 export const selectThread = (state: any) => state.thread.data;
 
